@@ -40,3 +40,12 @@ plt.scatter(df['total_sqft'], df['price'])
 plt.xlabel("Total Sqft")
 plt.ylabel("Price")
 plt.show()
+
+
+
+
+# Price per sqft
+df['price_per_sqft'] = df['price'] / df['total_sqft']
+
+# Convert location into numbers (simple encoding)
+df['location'] = df['location'].astype('category').cat.codes
