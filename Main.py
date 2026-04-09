@@ -25,3 +25,18 @@ df['bhk'] = df['size'].apply(lambda x: int(x.split(' ')[0]))
 
 
 df = df.drop('size', axis=1)
+
+
+
+import matplotlib.pyplot as plt
+
+# Price distribution
+df['price'].hist()
+plt.title("Price Distribution")
+plt.show()
+
+# Price vs Area
+plt.scatter(df['total_sqft'], df['price'])
+plt.xlabel("Total Sqft")
+plt.ylabel("Price")
+plt.show()
