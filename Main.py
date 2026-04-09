@@ -33,6 +33,16 @@ df['bhk'].hist()
 plt.show()
 
 
+# FEATURE preprocessing
+df = df.dropna()
+df['total_sqft'] = pd.to_numeric(df['total_sqft'], errors='coerce')
+df = df.dropna()
+
+df['bhk'] = df['size'].apply(lambda x: int(x.split(' ')[0]))
+df = df.drop('size', axis=1)
+
+#IMPROVE
+df['bhk_per_sqft'] = df['bhk'] / df['total_sqft']
 
 
 
