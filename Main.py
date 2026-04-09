@@ -22,3 +22,7 @@ df = df.drop('size', axis=1)
 
 # 🔥 Improvement
 df = df.drop_duplicates()
+
+
+df['price'].hist()
+plt.show()
