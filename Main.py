@@ -20,9 +20,19 @@ df = df.dropna()
 df['bhk'] = df['size'].apply(lambda x: int(x.split(' ')[0]))
 df = df.drop('size', axis=1)
 
-# 🔥 Improvement
+#  Improvement
 df = df.drop_duplicates()
 
 
+#EDA IMPROVE
+
 df['price'].hist()
 plt.show()
+
+df['bhk'].hist()
+plt.show()
+
+
+
+
+
